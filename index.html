@@ -110,29 +110,27 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 
 /* faq */
 #faq{background:var(--bg)}
-.faq{max-width:780px;margin-inline:auto}
-.faq-top{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:light-dark(#FFFBF5,#26101F);color:var(--muted);font-size:14px;font-weight:500;box-shadow:0 1px 2px rgba(45,14,38,.06)}
-.pill svg{width:14px;height:14px;color:light-dark(#8E4479,#EBA9CC)}
-.faq-top p{max-width:52ch;color:var(--muted)}
-.faq-top p a{color:var(--ink);font-weight:600;text-underline-offset:4px}
-.acc{margin-top:48px;border-top:1px solid var(--line)}
-.acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:20px 0;font-weight:600;font-size:18px}
+.faq{max-width:672px;margin-inline:auto}
+.faq h2{font-size:clamp(30px,4vw,36px);font-weight:500}
+.faq .sub{margin-top:8px;font-size:20px;line-height:1.5;color:var(--muted)}
+.faq .sub a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+.acc{display:grid;gap:16px;margin-top:32px}
+@media(min-width:640px){.acc{margin-top:40px}}
+.acc details{border-radius:12px;background:var(--bg2);padding:0 16px}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;padding:16px 0;font-weight:500;font-size:18px;letter-spacing:-.01em;border-radius:8px}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary:hover{text-decoration:underline;text-underline-offset:5px}
+.acc summary:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.acc details[open] summary{padding-bottom:12px}
 .acc summary svg{flex:none;width:20px;height:20px;color:var(--muted);transition:transform .2s}
-.acc details[open] summary svg{transform:rotate(180deg)}
-.acc details p{padding:0 40px 22px 0;color:var(--muted);max-width:62ch}
-.ask{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px;border-radius:20px;border:1.5px dashed var(--line);background:light-dark(rgba(239,227,210,.45),rgba(255,255,255,.03))}
-.ask>div{display:flex;align-items:center;gap:14px}
-.ask .ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:var(--btn-ink)}
-.ask .ico svg{width:18px;height:18px}
-.ask b{display:block;font-weight:600}
-.ask small{display:block;color:var(--muted);font-size:14px}
-.ask .btn{min-height:46px;padding:0 20px;font-size:16px;gap:8px}
-.ask .btn svg{width:17px;height:17px}
-@media(max-width:560px){.ask{flex-direction:column;align-items:stretch;text-align:left}.ask .btn{width:100%}}
+.acc details[open] summary svg{transform:rotate(45deg)}
+.acc details p{padding-bottom:14px;color:var(--muted);font-size:16px}
+@supports (interpolate-size:allow-keywords){
+  .acc details{interpolate-size:allow-keywords}
+  .acc details::details-content{height:0;overflow:clip;transition:height .2s ease,content-visibility .2s allow-discrete}
+  .acc details[open]::details-content{height:auto}
+}
+@media(prefers-reduced-motion:reduce){.acc details::details-content{transition:none}}
 
 /* enquire */
 #enquire{background:var(--plum2);color:var(--cream)}
@@ -290,41 +288,43 @@ footer small{width:100%;color:#B79FB0;font-size:14px}
     </div>
   </section>
 
+  <!-- Questions section: layout adapted from the calmui-faq-06 component. Source: https://github.com/akash3444/calmui/blob/main/LICENSE -->
+  <!--
+MIT License
+
+Copyright 2025 Calm UI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  -->
   <section class="band" id="faq">
     <div class="faq">
-      <div class="faq-top">
-        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>FAQ</span>
-        <h2>Frequently asked questions</h2>
-        <p>Quick answers about where we are, when we're open and how to book. Can't find yours? Ask us through the <a href="https://api.leadconnectorhq.com/widget/form/aIoeeCdZ7n9Wp8biu476" target="_blank" rel="noopener">enquiry form</a>.</p>
-      </div>
+      <h2>Frequently asked questions</h2>
+      <p class="sub">Quick answers about where we are, when we're open and how to book. Can't find yours? Ask us through the <a href="https://api.leadconnectorhq.com/widget/form/aIoeeCdZ7n9Wp8biu476" target="_blank" rel="noopener">enquiry form</a>.</p>
       <div class="acc">
         <details name="faq" open>
-          <summary>Where is Braids by Tola?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>Where is Braids by Tola?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <p>We're in Yaba, Lagos. We share the full address with you when we confirm your booking.</p>
         </details>
         <details name="faq">
-          <summary>What are your opening hours?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>What are your opening hours?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <p>We're open Tuesday to Sunday, 9am to 6pm. We're closed on Mondays.</p>
         </details>
         <details name="faq">
-          <summary>Do I need an appointment?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>Do I need an appointment?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <p>Yes, we work by appointment only. Send us an enquiry and we'll agree a time with you.</p>
         </details>
         <details name="faq">
-          <summary>How do I enquire about an appointment?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>How do I enquire about an appointment?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <p>Tap any Enquire button on this page to open our enquiry form. Tell us the style you'd like and the day that suits you, and we'll get back to you to agree a time.</p>
         </details>
         <details name="faq">
-          <summary>Can I enquire if I'm not sure which style I want?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <summary>Can I enquire if I'm not sure which style I want?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary>
           <p>Of course. Tell us about the look you love in your enquiry and we'll talk it through with you.</p>
         </details>
-      </div>
-      <div class="ask">
-        <div>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
-          <div><b>Still have a question?</b><small>Send it to us through the enquiry form.</small></div>
-        </div>
-        <a class="btn" href="https://api.leadconnectorhq.com/widget/form/aIoeeCdZ7n9Wp8biu476" target="_blank" rel="noopener">Ask us a question<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
